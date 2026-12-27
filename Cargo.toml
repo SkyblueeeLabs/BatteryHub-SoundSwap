@@ -1,0 +1,43 @@
+[package]
+name = "soundswap"
+version = "0.1.0"
+edition = "2024"
+description = "Unofficial BatteryHub add-on: switch audio playback and recording devices, with a light macOS-style device manager"
+license = "GPL-3.0-only"
+repository = "https://github.com/SkyblueeeLabs/BatteryHub-SoundSwap"
+
+[[bin]]
+name = "soundswap"
+path = "src/main.rs"
+
+[dependencies]
+windows-core = "0.62"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+  "Win32_Devices_FunctionDiscovery",
+  "Win32_Foundation",
+  "Win32_Globalization",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Media_Audio",
+  "Win32_Networking_WinHttp",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

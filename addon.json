@@ -1,0 +1,41 @@
+{
+  "name": "SoundSwap",
+  "description": "Switch audio playback and recording devices by double-click or hotkey",
+  "icon": "E7F5",
+  "kind": "text",
+  "run": ["soundswap.exe"],
+  "files": [
+    "soundswap.exe",
+    "lang/zh-CN.txt",
+    "icons/grp_out.png",
+    "icons/grp_in.png"
+  ],
+  "offers": {
+    "settings": true,
+    "shortcuts": true,
+    "scroll": false,
+    "show": true,
+    "position": true,
+    "lock": true,
+    "hover": true,
+    "click": true,
+    "network": true
+  },
+  "actions": [
+    {"command": "switch_output", "name": "Switch playback device"},
+    {"command": "switch_input", "name": "Switch recording device"},
+    {"command": "switch_both", "name": "Switch playback and recording"},
+    {"command": "open_config", "name": "Configure audio devices"}
+  ],
+  "settings": [
+    {"kind": "toggle", "key": "OpenManager", "glyph": "E713", "name": "Open audio device manager", "default": 0},
+    {"kind": "toggle", "key": "EnableOutput", "glyph": "E7F5", "name": "Enable playback switching", "default": 1},
+    {"kind": "toggle", "key": "EnableInput", "glyph": "E720", "name": "Enable recording switching", "default": 0},
+    {"kind": "cycle", "key": "ClickMode", "glyph": "E962", "name": "Taskbar click", "values": [0, 1, 2, 3], "names": ["Single-click", "Double-click", "Open device manager", "Disabled"], "default": 1},
+    {"kind": "cycle", "key": "SwitchRole", "glyph": "E717", "name": "Audio role", "values": [0, 1], "names": ["Default and communications", "Default only"], "default": 0}
+  ],
+  "widgets": [
+    {"name": "SoundSwap", "glyph": "E7F5", "device": true}
+  ],
+  "note": "Switch on \"Open audio device manager\" (or right-click the taskbar icon) to manage devices. Changes apply live; reinstalling keeps your settings automatically."
+}
